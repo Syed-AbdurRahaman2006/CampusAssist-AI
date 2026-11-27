@@ -1,0 +1,22 @@
+# =============================================================================
+# CampusAssist AI - Training & Development Dependencies
+# Used for model training, dataset preparation, and evaluation
+# NOT required for production deployment
+# =============================================================================
+
+# Dataset Preparation
+convokit>=3.0.0
+
+# Training & Evaluation
+datasets>=2.14.0
+scikit-learn>=1.3.0
+scipy>=1.11.0
+
+# Notebook & Analysis
+jupyter>=1.0.0
+matplotlib>=3.7.0
+pandas>=2.0.0
+
+# Additional ML Tools
+sentencepiece>=0.1.99
+safetensors>=0.4.0
