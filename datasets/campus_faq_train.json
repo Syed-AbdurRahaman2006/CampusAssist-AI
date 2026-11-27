@@ -1,0 +1,190 @@
+[
+  {
+    "question": "How do I register for courses?",
+    "answer": "Course registration is typically done through the student portal during the designated registration period. Log in with your student credentials, select your program, browse available courses, and add them to your schedule. Ensure you meet prerequisites and check for time conflicts."
+  },
+  {
+    "question": "What should I do if I forget my student portal password?",
+    "answer": "Use the 'Forgot Password' link on the login page. You'll receive a password reset link via your registered email. If you don't receive it, contact the IT helpdesk with your student ID for manual reset."
+  },
+  {
+    "question": "How can I check my course schedule?",
+    "answer": "Log into the student portal and navigate to the 'My Schedule' or 'Academic' section. Your enrolled courses, timings, locations, and instructors will be displayed. You can also download or print your schedule."
+  },
+  {
+    "question": "What is the add/drop period?",
+    "answer": "The add/drop period is the timeframe (usually first 1-2 weeks of semester) during which you can add new courses or drop enrolled courses without academic or financial penalty. Deadlines are strictly enforced, so plan changes carefully."
+  },
+  {
+    "question": "How do I withdraw from a course?",
+    "answer": "Course withdrawal after the add/drop period requires submitting a withdrawal form through the student portal or registrar's office. Withdrawals may result in a 'W' grade on your transcript and affect financial aid. Check deadlines carefully."
+  },
+  {
+    "question": "What is the difference between dropping and withdrawing?",
+    "answer": "Dropping occurs during the add/drop period (usually first week) with no record on transcript. Withdrawing happens after this period but before the withdrawal deadline, resulting in a 'W' grade on your transcript but not affecting GPA."
+  },
+  {
+    "question": "How do I declare my major?",
+    "answer": "Major declaration typically occurs after completing general education requirements or reaching a certain credit threshold. Submit a major declaration form through your academic advisor or department office. Some competitive majors may require applications."
+  },
+  {
+    "question": "Can I change my major?",
+    "answer": "Yes, you can change your major by submitting a change of major form to the registrar's office. Meet with your academic advisor to discuss how this affects your graduation timeline, existing credits, and new requirements."
+  },
+  {
+    "question": "What are prerequisites and how do they work?",
+    "answer": "Prerequisites are courses or requirements you must complete before enrolling in advanced courses. The registration system typically blocks enrollment in courses where prerequisites aren't met. Check course descriptions for specific prerequisites."
+  },
+  {
+    "question": "How do I access online course materials?",
+    "answer": "Online course materials are typically available through the Learning Management System (LMS) such as Canvas, Blackboard, or Moodle. Log in with your student credentials, select your course, and access lectures, assignments, and resources."
+  },
+  {
+    "question": "What should I do if I'm having trouble with a course?",
+    "answer": "Take action early: attend instructor office hours, join study groups, utilize tutoring services, visit the academic support center, or speak with your academic advisor about resources. Don't wait until it's too late to seek help."
+  },
+  {
+    "question": "How do I request academic accommodations?",
+    "answer": "Students with disabilities should register with the disability services office. Provide medical documentation, meet with a disability counselor, and receive an accommodation letter. Present this letter to your instructors each semester."
+  },
+  {
+    "question": "What is academic probation?",
+    "answer": "Academic probation is a warning status when your GPA falls below the required minimum (often 2.0). While on probation, you must improve your grades to good standing or risk suspension. Restrictions may apply to course load and extracurricular activities."
+  },
+  {
+    "question": "How is my GPA calculated?",
+    "answer": "GPA (Grade Point Average) is calculated by multiplying each course's credit hours by the grade points earned (A=4.0, B=3.0, C=2.0, D=1.0, F=0.0), summing these values, and dividing by total credit hours attempted."
+  },
+  {
+    "question": "What happens if I fail a required course?",
+    "answer": "You must retake the course and pass it to meet graduation requirements. The new grade typically replaces the old one in GPA calculations (grade replacement policy varies by institution). Repeating courses may affect financial aid and graduation timeline."
+  },
+  {
+    "question": "Can I take courses at another university?",
+    "answer": "Yes, through transient or visiting student arrangements. Get pre-approval from your academic advisor and registrar to ensure credits transfer. You'll need to submit official transcripts from the other institution for credit evaluation."
+  },
+  {
+    "question": "What is a transcript and how do I request one?",
+    "answer": "A transcript is an official record of your academic history including courses, grades, and degrees. Request official transcripts through the registrar's office or student portal. Fees may apply, and processing takes several business days."
+  },
+  {
+    "question": "What is the dean's list?",
+    "answer": "The dean's list is an academic honor recognizing students who achieve excellent grades (typically GPA of 3.5 or higher) during a semester while enrolled full-time. Recognition appears on transcripts and can include certificates."
+  },
+  {
+    "question": "How do I prepare for final exams?",
+    "answer": "Start early: review notes regularly, create study schedules, form study groups, attend review sessions, practice with old exams, get adequate sleep, and maintain good nutrition. Use active learning techniques rather than passive reading."
+  },
+  {
+    "question": "Where can I study on campus?",
+    "answer": "Common study locations include the library (quiet zones and group study rooms), academic building lounges, computer labs, student union, outdoor spaces, and department-specific study areas. Many facilities offer extended hours during exams."
+  },
+  {
+    "question": "How do I access academic advising?",
+    "answer": "Contact your assigned academic advisor through email or the student portal to schedule appointments. Advisors help with course selection, academic planning, major/minor requirements, and addressing academic concerns."
+  },
+  {
+    "question": "What is a course overload?",
+    "answer": "A course overload is enrolling in more credit hours than the standard full-time load (typically more than 15-18 credits). This usually requires advisor approval and maintaining a minimum GPA. Additional tuition fees may apply."
+  },
+  {
+    "question": "Can I audit a course?",
+    "answer": "Yes, auditing allows you to attend classes without earning credit or grades. Register as an audit during the add/drop period. Audit policies vary: some instructors require participation and assignments, others allow passive attendance. Fees typically apply."
+  },
+  {
+    "question": "What is an incomplete grade?",
+    "answer": "An incomplete (I) grade is temporary, granted when you can't complete coursework due to extenuating circumstances. Work with your instructor to establish a completion plan and deadline. Unresolved incompletes may convert to F grades."
+  },
+  {
+    "question": "How do I apply for graduation?",
+    "answer": "Submit a graduation application through the registrar's office or student portal by the published deadline (typically one semester before). Pay application fees, complete a degree audit to verify requirements, and confirm your name spelling for diploma."
+  },
+  {
+    "question": "What are graduation requirements?",
+    "answer": "Requirements include: completing all major and general education courses, maintaining minimum GPA, earning required credit hours, fulfilling residency requirements, and clearing all financial and library holds. Check your degree audit regularly."
+  },
+  {
+    "question": "What is a degree audit?",
+    "answer": "A degree audit is a detailed report showing your progress toward graduation. It lists completed requirements, courses in progress, and remaining requirements. Access it through the student portal and review it regularly with your advisor."
+  },
+  {
+    "question": "How do I order academic regalia for graduation?",
+    "answer": "Information about cap, gown, and hood rental or purchase is typically sent to graduates several months before commencement. Order through the university bookstore or designated vendor by the specified deadline to ensure delivery."
+  },
+  {
+    "question": "What is commencement?",
+    "answer": "Commencement is the graduation ceremony where degrees are conferred. Graduating students wear academic regalia, process formally, and receive diploma covers. Family and friends attend to celebrate. Details are announced months in advance."
+  },
+  {
+    "question": "Can I graduate if I have library fines?",
+    "answer": "No, unresolved fines or holds prevent degree conferral and diploma release. Clear all library fines, parking tickets, and other financial obligations before the graduation deadline. Check your student account for holds."
+  },
+  {
+    "question": "What is student health insurance?",
+    "answer": "Many institutions require health insurance for all students. You can enroll in the university plan or waive it by proving comparable coverage. Deadlines are strict. The student health center may require proof of insurance for non-emergency care."
+  },
+  {
+    "question": "How do I access mental health counseling?",
+    "answer": "Contact the counseling center to schedule an appointment. Many institutions offer free or low-cost confidential counseling sessions. Services may include individual therapy, group sessions, crisis intervention, and referrals to external providers."
+  },
+  {
+    "question": "What should I do if I'm experiencing harassment?",
+    "answer": "Report harassment immediately to campus police, the Title IX office, or student affairs. Document incidents with dates, locations, and witnesses. The university has procedures to investigate and address harassment, discrimination, and misconduct."
+  },
+  {
+    "question": "How do I get involved in student organizations?",
+    "answer": "Attend student involvement fairs, browse the student organization directory on the student portal, or visit the student activities office. Most organizations welcome new members and offer leadership opportunities."
+  },
+  {
+    "question": "What is work-study?",
+    "answer": "Work-study is a federal financial aid program providing part-time employment to students with financial need. Jobs are often on-campus and offer flexible hours. Apply through financial aid office and browse available positions on the job portal."
+  },
+  {
+    "question": "How do I apply for on-campus employment?",
+    "answer": "Check the campus jobs portal or student employment office. Upload your resume, apply for open positions, and attend interviews. On-campus positions often offer flexible schedules and prioritize students with work-study awards."
+  },
+  {
+    "question": "What is a student ID card used for?",
+    "answer": "The student ID card is essential for library access, meal plans, building entry, athletic facilities, student discounts, exam identification, and accessing student services. Carry it at all times on campus."
+  },
+  {
+    "question": "How do I add money to my meal plan?",
+    "answer": "Add funds through the student portal, mobile app, campus card office, or designated kiosks. Funds are immediately available for dining hall and on-campus vendor purchases. Some plans auto-reload when balance runs low."
+  },
+  {
+    "question": "What dining options are available on campus?",
+    "answer": "Options typically include dining halls with meal plans, food courts, cafes, convenience stores, and food trucks. Hours vary by location and semester schedule. Many locations accommodate dietary restrictions and allergies."
+  },
+  {
+    "question": "How do I report a campus safety concern?",
+    "answer": "Contact campus police immediately for emergencies (use emergency phones, call, or text). For non-emergencies, submit reports through the campus safety app, website, or in person. Anonymous tips are often accepted."
+  },
+  {
+    "question": "What is the campus shuttle schedule?",
+    "answer": "Campus shuttle schedules vary by route and semester. Check the transportation website or mobile app for real-time tracking, routes, and stops. Services may be reduced during breaks and weekends."
+  },
+  {
+    "question": "How do I get a parking permit?",
+    "answer": "Register your vehicle and purchase a parking permit through the parking services website or office. Provide vehicle information and choose your permit type (resident, commuter, etc.). Fees vary by location and permit type. Display permits as required."
+  },
+  {
+    "question": "What should I do if I'm locked out of my dorm room?",
+    "answer": "Contact your Resident Assistant (RA) or campus housing office immediately. After-hours lockouts may involve campus police. Multiple lockouts may incur fees. Keep your room key/card secure and memorize emergency contact numbers."
+  },
+  {
+    "question": "How do I request a room change?",
+    "answer": "Room change requests are submitted through the housing portal or residential life office. Valid reasons include roommate conflicts, medical needs, or space availability. Mid-semester changes are limited and may incur fees."
+  },
+  {
+    "question": "What items are prohibited in dorms?",
+    "answer": "Commonly prohibited items include candles, incense, hot plates, space heaters, pets (except approved service/emotional support animals), weapons, and drugs/alcohol. Check your housing contract for complete policies. Violations risk disciplinary action."
+  },
+  {
+    "question": "How do I prepare for a research presentation?",
+    "answer": "Structure your presentation clearly: introduction, methods, results, discussion, conclusion. Practice multiple times, anticipate questions, design clear visuals, time your presentation, and prepare backup materials. Seek feedback from advisors."
+  },
+  {
+    "question": "What resources are available for writing help?",
+    "answer": "The writing center offers free tutoring for all writing stages: brainstorming, drafting, revising, and citation. Schedule appointments online or drop in during open hours. Some centers offer online feedback for distance students."
+  }
+]

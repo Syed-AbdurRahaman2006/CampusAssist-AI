@@ -1,0 +1,45 @@
+{
+  "evaluation_metadata": {
+    "timestamp": "20261016_201148",
+    "base_model": "microsoft/DialoGPT-small",
+    "lora_adapter_path": "models\\cornell_lora_test_v2",
+    "validation_data_path": "datasets\\cornell\\validation.jsonl",
+    "num_examples_selected": 20,
+    "random_seed": 42,
+    "max_length": 64,
+    "generation_max_new_tokens": 50,
+    "device": "cuda",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce MX350"
+  },
+  "package_versions": {
+    "pytorch": "2.7.1+cu118",
+    "transformers": "4.52.4",
+    "peft": "0.21.2"
+  },
+  "base_model_results": {
+    "validation_loss": 6.0903,
+    "perplexity": 441.5741,
+    "num_examples_evaluated": 20,
+    "num_tokens_evaluated": 347,
+    "errors": []
+  },
+  "lora_model_results": {
+    "validation_loss": 6.07,
+    "perplexity": 432.6754,
+    "num_examples_evaluated": 20,
+    "num_tokens_evaluated": 347,
+    "errors": []
+  },
+  "comparison": {
+    "loss_difference": -0.0203,
+    "loss_improvement_percent": 0.33
+  },
+  "notes": [
+    "Validation loss measures how well the model predicts the reference response tokens (teacher-forced).",
+    "Lower validation loss does NOT automatically mean better conversational quality.",
+    "Generated responses should be manually reviewed to assess actual conversational improvement.",
+    "The model was trained on only 12 examples for 3 epochs - this is a minimal proof-of-concept.",
+    "Input tokens are masked with label=-100 so loss only reflects response prediction accuracy."
+  ]
+}

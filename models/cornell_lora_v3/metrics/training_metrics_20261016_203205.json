@@ -1,0 +1,43 @@
+{
+  "config": {},
+  "epochs": [
+    {
+      "epoch": 1,
+      "avg_train_loss": 7.6385,
+      "val_loss": 6.1625,
+      "num_val_evaluated": 50
+    },
+    {
+      "epoch": 2,
+      "avg_train_loss": 7.0401,
+      "val_loss": 5.7136,
+      "num_val_evaluated": 50
+    },
+    {
+      "epoch": 3,
+      "avg_train_loss": 6.3707,
+      "val_loss": 5.2936,
+      "num_val_evaluated": 50
+    },
+    {
+      "epoch": 4,
+      "avg_train_loss": 5.8003,
+      "val_loss": 4.9676,
+      "num_val_evaluated": 50
+    },
+    {
+      "epoch": 5,
+      "avg_train_loss": 5.0286,
+      "val_loss": 4.5166,
+      "num_val_evaluated": 50
+    }
+  ],
+  "summary": {
+    "best_epoch": 5,
+    "best_val_loss": 4.5166,
+    "final_train_loss": 5.0286,
+    "final_val_loss": 4.5166,
+    "training_time": "0:00:40.080291",
+    "peak_gpu_mb": 633.9
+  }
+}

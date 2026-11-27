@@ -32,19 +32,34 @@ htmlcov/
 .tox/
 .hypothesis/
 
-# Machine Learning / Model files
+# Machine Learning / Model files (keep best_checkpoint for deployment)
 checkpoints/
 outputs/
 runs/
 *.pt
 *.pth
-*.safetensors
+# Keep LoRA adapters but exclude full model weights
+# *.safetensors  # Commented to allow LoRA adapter files
 *.ckpt
 *.pkl
+training_logs/
+
+# Exclude large base model files and HuggingFace cache
+models/hf_cache/
+models/*/model.safetensors
+# Keep only SMU FAQ LoRA adapter (the one we're using)
+!models/smu_faq_lora/best_checkpoint/
 
 # Dataset cache (ConvoKit downloads raw data here)
 datasets/cornell/raw/
 .convokit/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/package-lock.json
 
 # OS
 .DS_Store
@@ -52,3 +67,20 @@ Thumbs.db
 
 # Logs
 *.log
+training_*.log
+
+# Temporary and test files
+test_*.html
+test_*.json
+*.backup_*
+test_browser_*.js
+test_cors.html
+
+# Agent workflow artifacts
+.agents/
+
+# Documentation that's not needed in final release
+*_IMPLEMENTATION.md
+*_FIX.md
+*_UPDATE.md
+TEST_*.md

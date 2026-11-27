@@ -1,0 +1,170 @@
+[
+  {
+    "question": "How do I register for courses?",
+    "answer": "Register through the student portal during your assigned enrollment period. Log in, search for courses, check prerequisites and time conflicts, then add courses to your cart and complete enrollment. Plan ahead with your advisor."
+  },
+  {
+    "question": "When is my registration appointment?",
+    "answer": "Your enrollment appointment is listed in your student portal under 'Enrollment Dates' or similar section. The date and time are based on your earned credit hours and class standing. Check well in advance of registration."
+  },
+  {
+    "question": "How are registration appointments assigned?",
+    "answer": "Appointments are typically assigned based on earned credit hours (including transfer credits) and terms in residence. Seniors register first, then juniors, sophomores, and first-years. Some programs may have priority registration."
+  },
+  {
+    "question": "What if I have a class during my registration time?",
+    "answer": "Your registration window stays open for hours or days, so you can register before or after your class. Do not register during class time unless permitted by your instructor. Plan ahead for your enrollment period."
+  },
+  {
+    "question": "Can I register for more than the credit hour limit?",
+    "answer": "Most institutions limit initial registration (often 13-17 credits depending on wave). After open enrollment begins, limits typically increase to 18 credits. Overloads beyond this require advisor approval and may have additional fees."
+  },
+  {
+    "question": "What does 'requisites not met' mean?",
+    "answer": "This error means you don't meet enrollment requirements: missing prerequisites, corequisites not satisfied, major restrictions, or reserved seats. Check course details for specific requirements and contact the department if you believe it's an error."
+  },
+  {
+    "question": "What is department consent or instructor consent?",
+    "answer": "Some courses require permission to enroll. Department consent requires approval from the academic department's student services. Instructor consent requires approval from the course instructor. Contact them directly with your request."
+  },
+  {
+    "question": "How do I use a permission number?",
+    "answer": "If granted enrollment permission, the instructor or department provides a permission number. Enter this number in the designated field when adding the course to your cart or enrolling. The number allows you to bypass restrictions."
+  },
+  {
+    "question": "What is the add/drop period?",
+    "answer": "The add/drop period (usually first 1-2 weeks) allows course changes without academic or financial penalty. Courses dropped during this time don't appear on your transcript. Deadlines are strictly enforced, so plan changes carefully."
+  },
+  {
+    "question": "How do I drop a course after add/drop ends?",
+    "answer": "After add/drop, withdrawal requires submitting a form through your portal or registrar. Withdrawals result in a 'W' grade on your transcript (usually doesn't affect GPA) and may impact financial aid. Check withdrawal deadlines."
+  },
+  {
+    "question": "What's the difference between dropping and withdrawing?",
+    "answer": "Dropping occurs during add/drop with no transcript record. Withdrawing happens later and results in a 'W' grade visible on your transcript but typically not affecting GPA. Both have specific deadlines that must be met."
+  },
+  {
+    "question": "How do waitlists work?",
+    "answer": "If a course is full but has a waitlist, you can add yourself to the list. As seats open, students are automatically enrolled from the waitlist in order. Check if waitlist is available and monitor your email for enrollment notifications."
+  },
+  {
+    "question": "Will I definitely get into a course if I'm on the waitlist?",
+    "answer": "No, waitlists don't guarantee enrollment. You're only enrolled if enough students drop and your position reaches an available seat. Have backup courses ready. Monitor the waitlist position in your portal."
+  },
+  {
+    "question": "What are prerequisites?",
+    "answer": "Prerequisites are courses or requirements you must complete before enrolling in advanced courses. The system typically blocks enrollment if prerequisites aren't met. Check course descriptions for specific requirements and plan your sequence accordingly."
+  },
+  {
+    "question": "What if I'm currently taking a prerequisite?",
+    "answer": "Most systems allow enrollment in advanced courses if you're currently enrolled in the prerequisite (concurrent enrollment). However, if you don't pass the prerequisite, you may be administratively dropped from the advanced course."
+  },
+  {
+    "question": "What are reserved seats?",
+    "answer": "Reserved seats are held for specific student populations (majors, class levels, honors students, etc.). If you don't meet the reservation criteria, you can't enroll until restrictions are lifted, usually during open enrollment."
+  },
+  {
+    "question": "How is my GPA calculated?",
+    "answer": "GPA is calculated by multiplying each course's credit hours by grade points (A=4.0, B=3.0, C=2.0, D=1.0, F=0.0), summing these values, and dividing by total credit hours attempted. Some institutions differentiate term GPA and cumulative GPA."
+  },
+  {
+    "question": "What is academic probation?",
+    "answer": "Academic probation is a warning status when your GPA falls below the required minimum (often 2.0). You must improve grades to return to good standing or risk suspension. Restrictions may limit course load and extracurricular activities."
+  },
+  {
+    "question": "What happens if I fail a required course?",
+    "answer": "You must retake and pass the course to meet graduation requirements. The new grade often replaces the old in GPA calculations (check your institution's grade replacement policy). Repeating courses may affect financial aid and graduation timeline."
+  },
+  {
+    "question": "What is an incomplete grade?",
+    "answer": "An incomplete (I) is temporary, granted when you can't finish coursework due to circumstances beyond your control. Work with your instructor to establish a completion plan and deadline. Unresolved incompletes typically convert to F grades."
+  },
+  {
+    "question": "Do pass/fail courses count toward my GPA?",
+    "answer": "Pass (P) grades typically don't affect GPA but do count toward credit hours earned. Specific policies vary by institution. Check your academic regulations for how P/F grades appear on transcripts and count toward requirements."
+  },
+  {
+    "question": "How do I contact my academic advisor?",
+    "answer": "Find your advisor's name and contact info in your student portal under 'Advising' or similar section. Email them to schedule appointments. Advisors help with course selection, degree planning, and academic concerns. Meet with them before each registration period."
+  },
+  {
+    "question": "Do I need advisor approval to register?",
+    "answer": "Requirements vary. Some students need advisor authorization (holds) before registration, especially those on probation, graduating seniors, or first-years. Others can self-register. Check your student account for holds before your registration time."
+  },
+  {
+    "question": "What is a degree audit?",
+    "answer": "A degree audit shows your progress toward graduation requirements: completed courses, in-progress courses, and remaining requirements. Access it through your portal and review regularly with your advisor to stay on track for timely graduation."
+  },
+  {
+    "question": "How do I declare my major?",
+    "answer": "Major declaration typically happens after completing general education or reaching a credit threshold. Submit a declaration form through your portal or department office. Some competitive majors require applications with minimum GPA and specific coursework."
+  },
+  {
+    "question": "Can I change my major?",
+    "answer": "Yes, submit a change of major form through your registrar or portal. Meet with your advisor to understand how this affects your graduation timeline, credit applicability, and new requirements. Some majors have entry requirements."
+  },
+  {
+    "question": "What is a minor and how do I add one?",
+    "answer": "A minor is a secondary area of study requiring fewer credits than a major. Add a minor by submitting a declaration form. Minors typically require 15-24 credits in the subject. Check requirements and how courses count toward both major and minor."
+  },
+  {
+    "question": "What is a transcript?",
+    "answer": "A transcript is your official academic record showing all courses, grades, GPA, degrees earned, and academic standing. Official transcripts have security features and are sent directly to institutions. Unofficial transcripts are for personal reference."
+  },
+  {
+    "question": "How do I request a transcript?",
+    "answer": "Request official transcripts through your registrar's website or portal. Provide recipient information, number of copies, and payment. Processing takes several business days. Plan ahead for deadlines. Unofficial transcripts are usually available instantly online."
+  },
+  {
+    "question": "Can I get a transcript if I owe money?",
+    "answer": "No, holds on your account (unpaid bills, library fines, parking tickets) prevent transcript release. Clear all financial obligations before requesting transcripts. Check your account for holds well before you need transcripts."
+  },
+  {
+    "question": "How do I apply for graduation?",
+    "answer": "Submit a graduation application through your registrar or portal by the published deadline (typically one semester before graduation). Pay any application fees, complete a degree audit to verify requirements, and confirm diploma name spelling."
+  },
+  {
+    "question": "What are graduation requirements?",
+    "answer": "Requirements include: completing all major and general education courses, achieving minimum GPA, earning required credit hours, fulfilling residency requirements (minimum credits at your institution), and clearing all financial and library holds."
+  },
+  {
+    "question": "What is commencement?",
+    "answer": "Commencement is the graduation ceremony where degrees are conferred. You wear academic regalia, process formally, and receive a diploma cover. Family and friends attend. Actual diplomas are mailed later or picked up after all requirements are verified."
+  },
+  {
+    "question": "How do I get a student ID card?",
+    "answer": "Student IDs are issued during orientation or at the campus card office. Bring photo identification and proof of enrollment. The ID is required for library access, meal plans, building entry, exams, and accessing student services."
+  },
+  {
+    "question": "What if I lose my student ID?",
+    "answer": "Report the loss immediately to campus card services and get a replacement. There's typically a fee for replacement cards. The lost card is deactivated for security. Keep your ID secure to avoid multiple replacement fees."
+  },
+  {
+    "question": "How do I add money to my meal plan or card?",
+    "answer": "Add funds through your portal, mobile app, campus card office, or designated kiosks. Funds are immediately available for dining halls and campus vendors. Some meal plans auto-reload when balance runs low."
+  },
+  {
+    "question": "What if I'm struggling in a course?",
+    "answer": "Seek help early: attend instructor office hours, join study groups, use tutoring services, visit the academic support center, or consult your advisor. Early intervention significantly improves outcomes. Don't wait until it's too late."
+  },
+  {
+    "question": "How do I request academic accommodations for a disability?",
+    "answer": "Register with disability services. Provide medical documentation, meet with a counselor, and receive an accommodation letter. Present this letter to instructors each semester. Accommodations may include extended test time, note-taking assistance, or accessible materials."
+  },
+  {
+    "question": "Where can I get mental health support?",
+    "answer": "Contact the counseling center to schedule appointments. Most campuses offer free or low-cost confidential counseling sessions. Services include individual therapy, group sessions, crisis intervention, and referrals to external providers. Support is confidential."
+  },
+  {
+    "question": "How do I report a safety concern?",
+    "answer": "For emergencies, call campus police immediately or use emergency phones. For non-emergencies, submit reports through the campus safety app, website, or in person. Anonymous tips are often accepted. Take all safety concerns seriously."
+  },
+  {
+    "question": "How do I get involved in student organizations?",
+    "answer": "Attend involvement fairs, browse the student organization directory on your portal, or visit the student activities office. Most organizations welcome new members. Participation enhances skills, builds community, and strengthens resumes."
+  },
+  {
+    "question": "Where can I park on campus?",
+    "answer": "Register your vehicle and purchase a parking permit through parking services. Provide vehicle info and choose your permit type (resident, commuter, etc.). Fees vary by location. Display permits as required. Parking violations result in fines or towing."
+  }
+]

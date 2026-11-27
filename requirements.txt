@@ -1,6 +1,17 @@
 fastapi
 uvicorn[standard]
 pydantic
+python-multipart
+
+# Authentication
+python-jose[cryptography]
+passlib[bcrypt]
+python-dotenv
+email-validator
+
+# Database
+motor
+pymongo
 
 # Dataset preparation
 convokit

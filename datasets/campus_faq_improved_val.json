@@ -1,0 +1,22 @@
+[
+  {
+    "question": "How do I get involved in student organizations?",
+    "answer": "Attend involvement fairs, browse the student organization directory on your portal, or visit the student activities office. Most organizations welcome new members. Participation enhances skills, builds community, and strengthens resumes."
+  },
+  {
+    "question": "What does 'requisites not met' mean?",
+    "answer": "This error means you don't meet enrollment requirements: missing prerequisites, corequisites not satisfied, major restrictions, or reserved seats. Check course details for specific requirements and contact the department if you believe it's an error."
+  },
+  {
+    "question": "What is the add/drop period?",
+    "answer": "The add/drop period (usually first 1-2 weeks) allows course changes without academic or financial penalty. Courses dropped during this time don't appear on your transcript. Deadlines are strictly enforced, so plan changes carefully."
+  },
+  {
+    "question": "What if I'm currently taking a prerequisite?",
+    "answer": "Most systems allow enrollment in advanced courses if you're currently enrolled in the prerequisite (concurrent enrollment). However, if you don't pass the prerequisite, you may be administratively dropped from the advanced course."
+  },
+  {
+    "question": "What's the difference between dropping and withdrawing?",
+    "answer": "Dropping occurs during add/drop with no transcript record. Withdrawing happens later and results in a 'W' grade visible on your transcript but typically not affecting GPA. Both have specific deadlines that must be met."
+  }
+]

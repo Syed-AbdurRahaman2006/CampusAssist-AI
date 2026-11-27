@@ -1,0 +1,7 @@
+{
+  "experiment": "1k_simple",
+  "train_examples": 1000,
+  "train_loss": 5.285811162352562,
+  "val_loss": 4.1597294744508355,
+  "epoch_time_s": 286.56020522117615
+}

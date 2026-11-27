@@ -1,0 +1,60 @@
+{
+  "evaluation_metadata": {
+    "timestamp": "20261016_204845",
+    "base_model": "microsoft/DialoGPT-small",
+    "v2_adapter_path": "models\\cornell_lora_test_v2",
+    "v3_adapter_path": "models\\cornell_lora_v3\\best_checkpoint",
+    "num_examples": 20,
+    "max_length": 64,
+    "generation_max_new_tokens": 50,
+    "device": "cuda",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce MX350"
+  },
+  "package_versions": {
+    "pytorch": "2.7.1+cu118",
+    "transformers": "4.52.4",
+    "peft": "0.21.2"
+  },
+  "base_model_results": {
+    "validation_loss": 6.0903,
+    "perplexity": 441.5741,
+    "num_examples_evaluated": 20,
+    "num_tokens_evaluated": 347,
+    "errors": []
+  },
+  "v2_model_results": {
+    "validation_loss": 6.07,
+    "perplexity": 432.6754,
+    "num_examples_evaluated": 20,
+    "num_tokens_evaluated": 347,
+    "errors": []
+  },
+  "v3_model_results": {
+    "validation_loss": 4.2619,
+    "perplexity": 70.9478,
+    "num_examples_evaluated": 20,
+    "num_tokens_evaluated": 347,
+    "errors": []
+  },
+  "loss_comparisons": {
+    "base_vs_v2_diff": -0.0203,
+    "base_vs_v3_diff": -1.8284,
+    "v2_vs_v3_diff": -1.8081
+  },
+  "response_similarity": {
+    "base_vs_v2_identical": 20,
+    "base_vs_v2_identical_percent": 100.0,
+    "base_vs_v3_identical": 0,
+    "base_vs_v3_identical_percent": 0.0,
+    "v2_vs_v3_identical": 0,
+    "v2_vs_v3_identical_percent": 0.0
+  },
+  "notes": [
+    "Validation loss measures response-token prediction accuracy (teacher-forced).",
+    "Lower validation loss does NOT automatically mean better conversational quality.",
+    "Generated responses should be manually reviewed to assess actual improvement.",
+    "Cornell Movie Dialogues are movie scripts, not campus-specific conversations.",
+    "The existing FAQ retrieval backend should remain the primary source for campus information."
+  ]
+}

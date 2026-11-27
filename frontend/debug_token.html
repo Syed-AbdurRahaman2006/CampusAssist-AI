@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Token</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        .section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .token { word-break: break-all; background: #f5f5f5; padding: 10px; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>CampusAssist Token Debug</h1>
+    
+    <div class="section">
+        <h2>Stored Token</h2>
+        <div id="token-info"></div>
+    </div>
+    
+    <div class="section">
+        <h2>Actions</h2>
+        <button onclick="showToken()">Show Token</button>
+        <button onclick="decodeToken()">Decode Token</button>
+        <button onclick="testAPI()">Test API Call</button>
+        <button onclick="clearToken()">Clear Token</button>
+    </div>
+    
+    <div class="section">
+        <h2>Output</h2>
+        <pre id="output"></pre>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8001';
+        
+        function log(message) {
+            const output = document.getElementById('output');
+            output.textContent += message + '\n';
+        }
+        
+        function showToken() {
+            const token = localStorage.getItem('campusassist_token');
+            const user = localStorage.getItem('campusassist_user');
+            
+            document.getElementById('output').textContent = '';
+            
+            if (token) {
+                log('Token exists: ' + token.substring(0, 50) + '...');
+                log('Token length: ' + token.length);
+                log('\nUser data: ' + user);
+            } else {
+                log('No token found in localStorage');
+            }
+        }
+        
+        function decodeToken() {
+            const token = localStorage.getItem('campusassist_token');
+            document.getElementById('output').textContent = '';
+            
+            if (!token) {
+                log('No token to decode');
+                return;
+            }
+            
+            try {
+                const parts = token.split('.');
+                if (parts.length !== 3) {
+                    log('Invalid JWT format');
+                    return;
+                }
+                
+                const payload = JSON.parse(atob(parts[1]));
+                log('Token payload:');
+                log(JSON.stringify(payload, null, 2));
+                
+                const exp = payload.exp;
+                const now = Math.floor(Date.now() / 1000);
+                
+                log('\nExpiry timestamp: ' + exp);
+                log('Current timestamp: ' + now);
+                log('Expired: ' + (exp < now ? 'YES' : 'NO'));
+                
+                if (exp < now) {
+                    log('\n⚠️ TOKEN IS EXPIRED!');
+                } else {
+                    const remaining = exp - now;
+                    log('Time remaining: ' + Math.floor(remaining / 60) + ' minutes');
+                }
+            } catch (e) {
+                log('Error decoding token: ' + e.message);
+            }
+        }
+        
+        async function testAPI() {
+            const token = localStorage.getItem('campusassist_token');
+            document.getElementById('output').textContent = '';
+            
+            if (!token) {
+                log('No token to test');
+                return;
+            }
+            
+            log('Testing /auth/me endpoint...');
+            
+            try {
+                const response = await fetch(API_URL + '/auth/me', {
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    }
+                });
+                
+                log('Status: ' + response.status);
+                const data = await response.json();
+                log('Response: ' + JSON.stringify(data, null, 2));
+                
+                if (response.status === 200) {
+                    log('\n✓ Token is valid!');
+                } else {
+                    log('\n✗ Token validation failed');
+                }
+            } catch (e) {
+                log('Error: ' + e.message);
+            }
+        }
+        
+        function clearToken() {
+            localStorage.removeItem('campusassist_token');
+            localStorage.removeItem('campusassist_user');
+            document.getElementById('output').textContent = '';
+            log('Token cleared');
+        }
+        
+        // Auto-show token on load
+        window.onload = showToken;
+    </script>
+</body>
+</html>
