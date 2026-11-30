@@ -3,12 +3,13 @@
 
 from fastapi import FastAPI, HTTPException, Depends, status
 from fastapi.middleware.cors import CORSMiddleware
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from bson import ObjectId
 from motor.motor_asyncio import AsyncIOMotorClient
+from starlette.concurrency import run_in_threadpool
 
 
-from config import APP_TITLE, APP_DESCRIPTION, APP_VERSION
+from config import APP_TITLE, APP_DESCRIPTION, APP_VERSION, ENABLE_GENERATIVE
 from schemas import (
     ChatRequest,
     ChatResponse,
@@ -61,6 +62,33 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization", "Accept"],
 )
 
+GENERATIVE_DISABLED_DETAIL = (
+    "Generative AI is temporarily unavailable on this instance. "
+    "Retrieval mode remains available."
+)
+
+
+def require_generative():
+    """Reject generative modes when this instance is retrieval-only."""
+    if not ENABLE_GENERATIVE:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=GENERATIVE_DISABLED_DETAIL,
+        )
+
+
+def utc_now() -> datetime:
+    """Return the current time as a timezone-aware UTC datetime."""
+    return datetime.now(timezone.utc)
+
+
+def to_utc_iso(value: datetime) -> str:
+    """Serialize a datetime as ISO 8601 in UTC with an explicit offset."""
+    if value.tzinfo is None:
+        # MongoDB returns naive datetimes that are stored as UTC.
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc).isoformat()
+
 
 # ── Startup and Shutdown Events ─────────────────────────────────────
 @app.on_event("startup")
@@ -92,13 +120,13 @@ async def register(user: UserRegister):
             detail="Email already registered"
         )
     
-    # Create new user
-    hashed_password = get_password_hash(user.password)
+    # Create new user (bcrypt is CPU-bound; keep it off the event loop)
+    hashed_password = await run_in_threadpool(get_password_hash, user.password)
     user_doc = {
         "email": user.email,
         "hashed_password": hashed_password,
         "full_name": user.full_name,
-        "created_at": datetime.utcnow(),
+        "created_at": utc_now(),
         "is_active": True
     }
     
@@ -127,8 +155,10 @@ async def login(user: UserLogin):
             detail="Incorrect email or password"
         )
     
-    # Verify password
-    if not verify_password(user.password, user_doc["hashed_password"]):
+    # Verify password (bcrypt is CPU-bound; keep it off the event loop)
+    if not await run_in_threadpool(
+        verify_password, user.password, user_doc["hashed_password"]
+    ):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect email or password"
@@ -156,7 +186,7 @@ async def get_me(current_user: dict = Depends(get_current_user)):
         id=str(user_doc["_id"]),
         email=user_doc["email"],
         full_name=user_doc.get("full_name"),
-        created_at=user_doc["created_at"].isoformat()
+        created_at=to_utc_iso(user_doc["created_at"])
     )
 
 
@@ -177,8 +207,8 @@ async def create_conversation(
         "title": conv.title,
         "mode": conv.mode,
         "messages": [],
-        "created_at": datetime.utcnow(),
-        "updated_at": datetime.utcnow()
+        "created_at": utc_now(),
+        "updated_at": utc_now()
     }
     
     result = await db.conversations.insert_one(conversation_doc)
@@ -188,8 +218,8 @@ async def create_conversation(
         id=str(conversation_doc["_id"]),
         title=conversation_doc["title"],
         mode=conversation_doc["mode"],
-        created_at=conversation_doc["created_at"].isoformat(),
-        updated_at=conversation_doc["updated_at"].isoformat(),
+        created_at=to_utc_iso(conversation_doc["created_at"]),
+        updated_at=to_utc_iso(conversation_doc["updated_at"]),
         message_count=0
     )
 
@@ -208,8 +238,8 @@ async def get_conversations(current_user: dict = Depends(get_current_user)):
             id=str(conv["_id"]),
             title=conv["title"],
             mode=conv.get("mode", "retrieval"),
-            created_at=conv["created_at"].isoformat(),
-            updated_at=conv["updated_at"].isoformat(),
+            created_at=to_utc_iso(conv["created_at"]),
+            updated_at=to_utc_iso(conv["updated_at"]),
             message_count=len(conv.get("messages", []))
         )
         for conv in conversations
@@ -241,7 +271,7 @@ async def get_conversation(
             content=msg.get("content"),
             data=msg.get("data"),
             mode=msg.get("mode"),
-            timestamp=msg["timestamp"].isoformat()
+            timestamp=to_utc_iso(msg["timestamp"])
         )
         for msg in conv.get("messages", [])
     ]
@@ -251,8 +281,8 @@ async def get_conversation(
         title=conv["title"],
         mode=conv.get("mode", "retrieval"),
         messages=messages,
-        created_at=conv["created_at"].isoformat(),
-        updated_at=conv["updated_at"].isoformat()
+        created_at=to_utc_iso(conv["created_at"]),
+        updated_at=to_utc_iso(conv["updated_at"])
     )
 
 
@@ -279,48 +309,51 @@ async def add_message_to_conversation(
     
     # Use mode from request if provided, otherwise use conversation's stored mode
     mode = question.mode if question.mode else conv.get("mode", "retrieval")
-    
+
+    if mode in {"generative", "compare", "rag"}:
+        require_generative()
+
     # Add user message
     user_message = {
         "role": "user",
         "content": question.question,
-        "timestamp": datetime.utcnow()
+        "timestamp": utc_now()
     }
     
     # Get response based on mode
     if mode == "retrieval":
-        result = retrieval_pipeline(question.question)
+        result = await run_in_threadpool(retrieval_pipeline, question.question)
         assistant_message = {
             "role": "assistant",
             "data": result,
             "mode": "retrieval",
-            "timestamp": datetime.utcnow()
+            "timestamp": utc_now()
         }
     elif mode == "generative":
-        result = generative_pipeline(question.question)
+        result = await run_in_threadpool(generative_pipeline, question.question)
         if result["error"]:
             raise HTTPException(status_code=503, detail=result["error"])
         assistant_message = {
             "role": "assistant",
             "data": result,
             "mode": "generative",
-            "timestamp": datetime.utcnow()
+            "timestamp": utc_now()
         }
     elif mode == "compare":
-        result = comparison_pipeline(question.question)
+        result = await run_in_threadpool(comparison_pipeline, question.question)
         assistant_message = {
             "role": "assistant",
             "data": result,
             "mode": "compare",
-            "timestamp": datetime.utcnow()
+            "timestamp": utc_now()
         }
     elif mode == "rag":
-        result = rag_pipeline(question.question)
+        result = await run_in_threadpool(rag_pipeline, question.question)
         assistant_message = {
             "role": "assistant",
             "data": result,
             "mode": "rag",
-            "timestamp": datetime.utcnow()
+            "timestamp": utc_now()
         }
     else:
         raise HTTPException(status_code=400, detail="Invalid conversation mode")
@@ -330,7 +363,7 @@ async def add_message_to_conversation(
         {"_id": ObjectId(conversation_id)},
         {
             "$push": {"messages": {"$each": [user_message, assistant_message]}},
-            "$set": {"updated_at": datetime.utcnow()}
+            "$set": {"updated_at": utc_now()}
         }
     )
     
@@ -338,13 +371,13 @@ async def add_message_to_conversation(
         "user_message": MessageResponse(
             role=user_message["role"],
             content=user_message["content"],
-            timestamp=user_message["timestamp"].isoformat()
+            timestamp=to_utc_iso(user_message["timestamp"])
         ),
         "assistant_message": MessageResponse(
             role=assistant_message["role"],
             data=assistant_message["data"],
             mode=assistant_message["mode"],
-            timestamp=assistant_message["timestamp"].isoformat()
+            timestamp=to_utc_iso(assistant_message["timestamp"])
         )
     }
 
@@ -466,6 +499,7 @@ def chat_generative(req: ChatRequest):
     - Generated text response
     - Model information and disclaimer
     """
+    require_generative()
     result = generative_pipeline(req.question)
     
     # Check if generation failed
@@ -506,6 +540,7 @@ def chat_compare(req: ChatRequest):
     
     Does NOT substitute one model's answer for the other.
     """
+    require_generative()
     result = comparison_pipeline(req.question)
     
     # Build retrieval response (if successful)
@@ -562,6 +597,7 @@ def chat_rag(req: ChatRequest):
     
     Fallback to retrieved answer if generation fails.
     """
+    require_generative()
     result = rag_pipeline(req.question)
     
     # Note: errors are handled internally, result["error"] is informational

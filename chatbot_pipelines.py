@@ -20,6 +20,7 @@ from config import (
     LORA_CHECKPOINT_PATH,
     GENERATION_CONFIG,
     STOP_WORDS,
+    ENABLE_GENERATIVE,
 )
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -227,7 +228,13 @@ def load_generative_model() -> Tuple[bool, Optional[str]]:
         Tuple of (success: bool, error_message: Optional[str])
     """
     global _GENERATIVE_MODEL, _GENERATIVE_TOKENIZER, _MODEL_LOAD_ERROR
-    
+
+    if not ENABLE_GENERATIVE:
+        return False, (
+            "Generative AI is disabled on this instance "
+            "(ENABLE_GENERATIVE=false). Retrieval mode remains available."
+        )
+
     # Return cached load status
     if _GENERATIVE_MODEL is not None:
         return True, None
@@ -438,14 +445,41 @@ def get_model_status() -> Dict[str, Any]:
     Returns:
         Dictionary with model status information
     """
+    # Report availability without importing torch/transformers/peft.
+    try:
+        import importlib.util
+
+        ml_dependencies_available = all(
+            importlib.util.find_spec(name) is not None
+            for name in ("torch", "transformers", "peft", "accelerate")
+        )
+    except Exception:
+        ml_dependencies_available = False
+
+    if not ENABLE_GENERATIVE:
+        load_error = (
+            "Generative AI is disabled on this instance "
+            "(ENABLE_GENERATIVE=false)."
+        )
+    elif not ml_dependencies_available:
+        load_error = "ML dependencies are not installed on this instance."
+    else:
+        load_error = _MODEL_LOAD_ERROR
+
+    generative_available = (
+        ENABLE_GENERATIVE
+        and ml_dependencies_available
+        and _MODEL_LOAD_ERROR is None
+    )
+
     return {
         "retrieval_available": True,  # Always available (FAQ matching)
-        "generative_available": _GENERATIVE_MODEL is not None,
+        "generative_available": generative_available,
         "generative_model_loaded": _GENERATIVE_MODEL is not None,
         "generative_model_name": BASE_MODEL_NAME + " + LoRA" if _GENERATIVE_MODEL else None,
         "generative_checkpoint": LORA_CHECKPOINT_PATH,
         "faq_count": len(_FAQ_DATA),
-        "load_error": _MODEL_LOAD_ERROR
+        "load_error": load_error,
     }
 
 

@@ -1,4 +1,9 @@
 function ModeSelector({ selectedMode, onModeChange, modelStatus }) {
+  // Only disable once the backend explicitly reports generative_available=false.
+  const generativeAvailable = modelStatus
+    ? modelStatus.generative_available !== false
+    : true;
+
   const modes = [
     {
       id: 'retrieval',
@@ -16,8 +21,10 @@ function ModeSelector({ selectedMode, onModeChange, modelStatus }) {
     {
       id: 'generative',
       name: 'Generative AI',
-      subtitle: 'SMU Fine-tuned',
-      description: 'Conversational AI responses',
+      subtitle: generativeAvailable ? 'SMU Fine-tuned' : 'Temporarily unavailable',
+      description: generativeAvailable
+        ? 'Conversational AI responses'
+        : 'Generative AI is temporarily unavailable',
       icon: (
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
           <path d="M13 7H7v6h6V7z"/>
@@ -25,19 +32,22 @@ function ModeSelector({ selectedMode, onModeChange, modelStatus }) {
         </svg>
       ),
       color: 'purple',
-      disabled: false,
+      disabled: !generativeAvailable,
     },
     {
       id: 'compare',
       name: 'Compare Both',
-      subtitle: 'Side by Side',
-      description: 'See both responses together',
+      subtitle: generativeAvailable ? 'Side by Side' : 'Temporarily unavailable',
+      description: generativeAvailable
+        ? 'See both responses together'
+        : 'Compare mode is temporarily unavailable',
       icon: (
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
           <path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
         </svg>
       ),
       color: 'indigo',
+      disabled: !generativeAvailable,
     },
   ];
 

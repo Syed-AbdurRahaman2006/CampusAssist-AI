@@ -45,6 +45,16 @@ STOP_WORDS = frozenset({
 AI_FALLBACK_ENABLED = False  # Master switch - keep disabled by default
 LOG_AI_RESPONSES = True      # Log AI outputs for review (even when disabled)
 
+# ── Generative AI availability ───────────────────────────────────────
+# Keep disabled on memory-constrained instances (e.g. Render free 512 MB).
+# Set ENABLE_GENERATIVE=true only where the model can fit in RAM.
+ENABLE_GENERATIVE = os.getenv("ENABLE_GENERATIVE", "false").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+    "on",
+}
+
 
 # ── Stage 1: Model Configuration ────────────────────────────────────
 BASE_MODEL_NAME = "microsoft/DialoGPT-small"

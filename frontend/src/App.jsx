@@ -15,7 +15,7 @@ function App() {
   const [serverStatus, setServerStatus] = useState('checking');
   const [modelStatus, setModelStatus] = useState(null);
   const [chatKey, setChatKey] = useState(0);
-  const [selectedMode, setSelectedMode] = useState('compare');
+  const [selectedMode, setSelectedMode] = useState('retrieval');
   const [user, setUser] = useState(null);
   const [isAuthChecked, setIsAuthChecked] = useState(false);
   const [conversations, setConversations] = useState([]);
@@ -70,6 +70,13 @@ function App() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // Keep the UI in retrieval-only mode when generative AI is unavailable.
+  useEffect(() => {
+    if (modelStatus?.generative_available === false && selectedMode !== 'retrieval') {
+      setSelectedMode('retrieval');
+    }
+  }, [modelStatus, selectedMode]);
+
   const handleNewChat = () => {
     setCurrentConversation(null);
     setChatKey((prev) => prev + 1);
@@ -79,7 +86,7 @@ function App() {
     const result = await getConversation(conversationId);
     if (result.success) {
       setCurrentConversation(result.data);
-      setSelectedMode(result.data.mode || 'compare');
+      setSelectedMode(result.data.mode || 'retrieval');
     }
     // Close sidebar on mobile after selecting conversation
     if (window.innerWidth < 768) {
