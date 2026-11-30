@@ -20,4 +20,12 @@ services:
       - key: JWT_ACCESS_TOKEN_EXPIRE_MINUTES
         value: "30"
       - key: ENABLE_GENERATIVE
-        value: "false"
+        value: "true"
+      - key: GENERATIVE_BACKEND
+        value: remote
+      - key: INFERENCE_SERVICE_URL
+        sync: false
+      - key: INFERENCE_SERVICE_KEY
+        sync: false
+      - key: INFERENCE_TIMEOUT_SECONDS
+        value: "60"

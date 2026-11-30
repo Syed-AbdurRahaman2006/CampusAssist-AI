@@ -1,8 +1,6 @@
 function ModeSelector({ selectedMode, onModeChange, modelStatus }) {
-  // Only disable once the backend explicitly reports generative_available=false.
-  const generativeAvailable = modelStatus
-    ? modelStatus.generative_available !== false
-    : true;
+  // Enable these modes only after the backend confirms the inference service is ready.
+  const generativeAvailable = modelStatus?.generative_available === true;
 
   const modes = [
     {

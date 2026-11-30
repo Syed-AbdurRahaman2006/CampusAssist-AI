@@ -52,6 +52,7 @@ function App() {
     };
 
     checkStatus();
+    const statusInterval = setInterval(checkStatus, 30000);
 
     // Fetch conversations if authenticated
     if (isAuthenticated()) {
@@ -67,7 +68,10 @@ function App() {
 
     handleResize();
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      clearInterval(statusInterval);
+    };
   }, []);
 
   // Keep the UI in retrieval-only mode when generative AI is unavailable.

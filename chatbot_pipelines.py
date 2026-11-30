@@ -21,7 +21,10 @@ from config import (
     GENERATION_CONFIG,
     STOP_WORDS,
     ENABLE_GENERATIVE,
+    GENERATIVE_BACKEND,
+    INFERENCE_SERVICE_URL,
 )
+from inference_client import remote_generate, remote_health
 
 # ═══════════════════════════════════════════════════════════════════════════
 # FAQ DATA - RETRIEVAL PIPELINE
@@ -44,6 +47,19 @@ FALLBACK_ANSWER = (
 _GENERATIVE_MODEL = None
 _GENERATIVE_TOKENIZER = None
 _MODEL_LOAD_ERROR = None
+
+_REMOTE_HEALTH_CACHE = {
+    "checked_at": -1e9,
+    "ready": False,
+    "payload": None,
+    "error": None,
+}
+_REMOTE_HEALTH_TTL_SECONDS = 5.0
+
+
+def _use_remote_generative() -> bool:
+    """Return True when generative calls should go to the separate service."""
+    return GENERATIVE_BACKEND == "remote" or bool(INFERENCE_SERVICE_URL)
 
 
 def _normalize_text(text: str) -> str:
@@ -229,6 +245,12 @@ def load_generative_model() -> Tuple[bool, Optional[str]]:
     """
     global _GENERATIVE_MODEL, _GENERATIVE_TOKENIZER, _MODEL_LOAD_ERROR
 
+    if _use_remote_generative():
+        return False, (
+            "Generative backend is remote; the local model is not loaded "
+            "on this instance."
+        )
+
     if not ENABLE_GENERATIVE:
         return False, (
             "Generative AI is disabled on this instance "
@@ -305,8 +327,14 @@ def generative_pipeline(question: str) -> Dict[str, Any]:
         - error: Error message if generation failed
     """
     start_time = time.time()
-    
-    # Ensure model is loaded
+
+    if _use_remote_generative():
+        result = remote_generate(question)
+        if result.get("response_time_ms") is None:
+            result["response_time_ms"] = int((time.time() - start_time) * 1000)
+        return result
+
+    # Ensure local model is loaded
     success, error = load_generative_model()
     if not success:
         response_time_ms = int((time.time() - start_time) * 1000)
@@ -438,6 +466,47 @@ def comparison_pipeline(question: str) -> Dict[str, Any]:
 # MODEL STATUS
 # ═══════════════════════════════════════════════════════════════════════════
 
+def _get_remote_model_status() -> Dict[str, Any]:
+    """Report the separate inference service's health without local ML deps."""
+    now = time.monotonic()
+    cache = _REMOTE_HEALTH_CACHE
+
+    if now - cache["checked_at"] < _REMOTE_HEALTH_TTL_SECONDS:
+        ready = cache["ready"]
+        payload = cache["payload"]
+        error = cache["error"]
+    else:
+        ready, payload, error = remote_health(timeout=3.0)
+        cache.update(
+            {
+                "checked_at": now,
+                "ready": ready,
+                "payload": payload,
+                "error": error,
+            }
+        )
+
+    model_loaded = bool(payload.get("model_loaded")) if payload else False
+    generative_available = bool(ready and model_loaded)
+
+    if not generative_available and not error:
+        error = "Remote inference service is not ready."
+
+    return {
+        "retrieval_available": True,
+        "generative_available": generative_available,
+        "generative_model_loaded": model_loaded,
+        "generative_model_name": (
+            payload.get("model_name") if payload and model_loaded else None
+        ),
+        "generative_checkpoint": (
+            payload.get("checkpoint") if payload else LORA_CHECKPOINT_PATH
+        ),
+        "faq_count": len(_FAQ_DATA),
+        "load_error": None if generative_available else error,
+    }
+
+
 def get_model_status() -> Dict[str, Any]:
     """
     Get current model availability status.
@@ -445,7 +514,10 @@ def get_model_status() -> Dict[str, Any]:
     Returns:
         Dictionary with model status information
     """
-    # Report availability without importing torch/transformers/peft.
+    if _use_remote_generative():
+        return _get_remote_model_status()
+
+    # Report local availability without importing torch/transformers/peft.
     try:
         import importlib.util
 

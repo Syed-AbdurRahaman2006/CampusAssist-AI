@@ -55,6 +55,19 @@ ENABLE_GENERATIVE = os.getenv("ENABLE_GENERATIVE", "false").strip().lower() in {
     "on",
 }
 
+# ── Generative backend routing ───────────────────────────────────────
+# "local" loads the model in this process (the standalone inference app).
+# "remote" calls INFERENCE_SERVICE_URL (the 512 MB Render backend).
+GENERATIVE_BACKEND = os.getenv("GENERATIVE_BACKEND", "local").strip().lower()
+INFERENCE_SERVICE_URL = os.getenv("INFERENCE_SERVICE_URL", "").strip().rstrip("/")
+INFERENCE_SERVICE_KEY = os.getenv("INFERENCE_SERVICE_KEY", "").strip()
+try:
+    INFERENCE_TIMEOUT_SECONDS = float(
+        os.getenv("INFERENCE_TIMEOUT_SECONDS", "60")
+    )
+except ValueError:
+    INFERENCE_TIMEOUT_SECONDS = 60.0
+
 
 # ── Stage 1: Model Configuration ────────────────────────────────────
 BASE_MODEL_NAME = "microsoft/DialoGPT-small"

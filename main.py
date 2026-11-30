@@ -9,7 +9,14 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from starlette.concurrency import run_in_threadpool
 
 
-from config import APP_TITLE, APP_DESCRIPTION, APP_VERSION, ENABLE_GENERATIVE
+from config import (
+    APP_TITLE,
+    APP_DESCRIPTION,
+    APP_VERSION,
+    ENABLE_GENERATIVE,
+    GENERATIVE_BACKEND,
+    INFERENCE_SERVICE_URL,
+)
 from schemas import (
     ChatRequest,
     ChatResponse,
@@ -74,6 +81,11 @@ def require_generative():
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=GENERATIVE_DISABLED_DETAIL,
+        )
+    if GENERATIVE_BACKEND == "remote" and not INFERENCE_SERVICE_URL:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Remote inference service is not configured.",
         )
 
 
@@ -341,6 +353,14 @@ async def add_message_to_conversation(
         }
     elif mode == "compare":
         result = await run_in_threadpool(comparison_pipeline, question.question)
+        if result.get("comparison_status") != "both_success":
+            detail = (
+                "Compare mode requires both retrieval and generative "
+                "responses."
+            )
+            if result.get("generative_error"):
+                detail += f" Generative error: {result['generative_error']}"
+            raise HTTPException(status_code=503, detail=detail)
         assistant_message = {
             "role": "assistant",
             "data": result,
@@ -542,6 +562,12 @@ def chat_compare(req: ChatRequest):
     """
     require_generative()
     result = comparison_pipeline(req.question)
+
+    if result.get("comparison_status") != "both_success":
+        detail = "Compare mode requires both retrieval and generative responses."
+        if result.get("generative_error"):
+            detail += f" Generative error: {result['generative_error']}"
+        raise HTTPException(status_code=503, detail=detail)
     
     # Build retrieval response (if successful)
     retrieval_response = None
