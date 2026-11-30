@@ -1,6 +1,9 @@
 # =============================================================================
-# CampusAssist AI - Production Dependencies
+# CampusAssist AI - Retrieval-only production dependencies
 # Python 3.11.11+
+#
+# Designed for memory-constrained hosting (e.g. Render free 512 MB).
+# Generative / Compare / RAG dependencies live in requirements.ml.txt.
 # =============================================================================
 
 # Web Framework
@@ -18,12 +21,3 @@ email-validator>=2.1.0
 # Database
 motor>=3.3.2
 pymongo>=4.6.1
-
-# AI/ML Dependencies (for Generative AI mode)
-torch>=2.0.0
-transformers>=4.30.0
-peft>=0.7.0
-accelerate>=0.25.0
-
-# Utility
-python-multipart>=0.0.9
